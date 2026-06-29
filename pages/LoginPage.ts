@@ -1,4 +1,5 @@
 import { Page, Locator, expect } from '@playwright/test';
+import { env } from '../config/env';
 import { InventoryPage } from './InventoryPage';
 
 export class LoginPage {
@@ -20,7 +21,7 @@ export class LoginPage {
     }
 
     async navigateToLoginPage() {
-        await this.page.goto('/');
+        await this.page.goto(env.baseUrl);
     }
 
     async login(
