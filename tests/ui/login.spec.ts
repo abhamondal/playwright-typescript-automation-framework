@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../../pages/LoginPage';
+import { users } from '../../test-data/loginData';
 
 test.describe('Sauce Demo Login Tests', () => {
   test('@smoke valid user should login successfully', async ({ page }) => {
@@ -8,9 +9,10 @@ test.describe('Sauce Demo Login Tests', () => {
     await loginPage.navigateToLoginPage();
 
     const inventoryPage = await loginPage.login(
-      'standard_user',
-      'secret_sauce'
-    );
+  users.standard.username,
+  users.standard.password
+);
+
 
     await expect(page).toHaveURL(/inventory.html/);
     await inventoryPage.verifyInventoryPageLoaded();
@@ -21,7 +23,9 @@ test.describe('Sauce Demo Login Tests', () => {
 
     await loginPage.navigateToLoginPage();
 
-    await loginPage.login('invalid_user', 'invalid_password');
+    await loginPage.login(
+  users.invalid.username,
+  users.invalid.password);
 
     await loginPage.verifyLoginError('Username and password do not match');
   });
