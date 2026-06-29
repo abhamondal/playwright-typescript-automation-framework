@@ -1,11 +1,8 @@
-import { test, expect } from '@playwright/test';
-import { LoginPage } from '../../pages/LoginPage';
+import { test, expect } from '../../fixtures/pageFixtures';
 import { users } from '../../test-data/loginData';
 
 test.describe('Sauce Demo Login Tests', () => {
-  test('@smoke valid user should login successfully', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-
+  test('@smoke valid user should login successfully', async ({ loginPage }) => {
     await loginPage.navigateToLoginPage();
 
     const inventoryPage = await loginPage.login(
@@ -13,14 +10,11 @@ test.describe('Sauce Demo Login Tests', () => {
   users.standard.password
 );
 
-
-    await expect(page).toHaveURL(/inventory.html/);
+    await expect(loginPage.page).toHaveURL(/inventory.html/);
     await inventoryPage.verifyInventoryPageLoaded();
   });
 
-  test('@regression invalid user should see error message', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-
+  test('@regression invalid user should see error message', async ({ loginPage }) => {
     await loginPage.navigateToLoginPage();
 
     await loginPage.login(
